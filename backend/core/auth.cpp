@@ -24,6 +24,14 @@ LoginResult loginUser(const std::string& username, const std::string& password) 
     logInfo("login failed");
     return LoginResult::InvalidCredentials;
 }
+// this is for sessions starting 0_0
+std::optional<Session> startSession(const std::string& username,
+                                    const std::string& password) {
+    if (loginUser(username, password) != LoginResult::Success) {
+        return std::nullopt;
+    }
+    return Session(username);
+}
 
 static constexpr std::size_t MIN_USERNAME_LEN = 3;
 static constexpr std::size_t MAX_USERNAME_LEN = 32;
